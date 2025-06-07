@@ -1,11 +1,12 @@
 class SubmissionsController < ApplicationController
+
   # GET /submissions/new
   def new
     @course = Course.find(params[:course_id])
     @submission = Submission.new
-    @enrollments # TODO: What set of enrollments should be listed in the dropdown?
-    @lessons # TODO: What set of lessons should be listed in the dropdown?
-  end
+    @enrollments = @course.enrollments.includes(:student)
+    @lessons = @course.lessons 
+   end
 
   def create
     @course = Course.find(params[:course_id])
@@ -30,7 +31,7 @@ class SubmissionsController < ApplicationController
 
   private
     # Only allow a list of trusted parameters through.
-    def submission_params
-      params.require(:submission).permit(:lesson_id, :enrollment_id, :mentor_id, :review_result, :reviewed_at)
-    end
+  def submission_params
+    params.require(:submission).permit(:lesson_id, :enrollment_id, :mentor_id, :review_result, :reviewed_at)
+  end
 end
