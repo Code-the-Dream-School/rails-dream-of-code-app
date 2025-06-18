@@ -1,0 +1,235 @@
+
+1. In models trimester
+    
+"def trimester_name
+    "#{term} #{year}"
+  end"
+
+In courses_controller  
+# GET /courses/new
+  def new
+    @course = Course.new
+    @coding_classes = CodingClass.all
+    @trimesters = Trimester.all
+  end
+
+  # GET /courses/1/edit
+  def edit
+    @course = Course.find(params[:id])
+    @coding_classes = CodingClass.all
+    @trimesters = Trimester.all
+  end
+
+In view courses "form"
+<div class="form-group">
+    <%= form.label :coding_class, {}, { class: 'form-text' } %>
+    <%= form.select :coding_class_id, options_from_collection_for_select(@coding_classes, :id, :title), { prompt: 'Select Coding Class' }, { class: 'form-control' } %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :trimester, {}, { class: 'form-text' } %>
+    <%= form.select :trimester_id, options_from_collection_for_select(@trimesters, :id, :trimester_name), { prompt: 'Select trimester' }, { class: 'form-control' } %>
+  </div>
+
+  <div class="form-group">
+  <%= form.label :max_enrollment %>
+  <%= form.number_field :max_enrollment, class: 'form-control' %>
+</div>
+
+2.  In view Submissions "new"
+<div class="form-group">
+    <%= form.label :lesson, {}, { class: 'form-text' } %>
+    <%= form.select :lesson_id, options_from_collection_for_select(@lessons, :id, :title), { prompt: 'Select Lesson' }, { class: 'form-control' } %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :student, {}, { class: 'form-text' } %>
+    <%= form.select :enrollment_id, options_from_collection_for_select(@enrollments, :id, :student_full_name), { prompt: 'Select Student' }, { class: 'form-control' } %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :url, 'URL', class: 'form-text' %>
+    <%= form.text_field :url, class: 'form-control' %>
+  </div>
+
+    In submission controller:
+    def new
+    @course = Course.find(params[:course_id])
+    @submission = Submission.new
+    @enrollments = @course.enrollments.includes(:student)
+    @lessons = @course.lessons 
+  end
+
+    In Enrollments
+    "def student_full_name
+        student.full_name
+    end"
+3. 
+Added:
+Routes.rb
+resources :trimesters
+
+<div>
+  <%= link_to "Edit this trimester", edit_trimester_path(@trimester) %> |
+  <%= link_to "Back to trimesters", trimesters_path %>
+
+  <%= button_to "Destroy this trimester", @trimester, method: :delete %>
+</div>
+
+Added trimester show.html.erb:
+<p style="color: green"><%= notice %></p>
+
+<div>
+    <p><strong>Term:</strong> <%= @trimester.term %> <%= @trimester.year %></p>
+    <p><strong>Application deadline:</strong> <%= @trimester.application_deadline.strftime("%d %B, %Y")%></p>
+    <p><strong>Start date:</strong> <%= @trimester.start_date.strftime("%d %B, %Y")%></p>
+    <p><strong>End date:</strong> <%= @trimester.end_date.strftime("%d %B, %Y")%></p>
+</div>
+
+<%= link_to "Edit Trimester", edit_trimester_path(@trimester) %>
+
+Added edit.html.erb
+<h1>Editing Trimester</h1>
+
+<%= form_with model: @trimester, local: true do |form| %>
+  <% if @trimester.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(@trimester.errors.count, "error") %> prohibited this trimester from being saved:</h2>
+      <ul>
+        <% @trimester.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :application_deadline %><br>
+    <%= form.date_field :application_deadline %>
+  </div>
+
+  <div>
+    <%= form.label :start_date %><br>
+    <%= form.date_field :start_date %>
+  </div>
+
+  <div>
+    <%= form.label :end_date %><br>
+    <%= form.date_field :end_date %>
+  </div>
+
+  <div>
+    <%= form.submit "Update Trimester" %>
+  </div>
+<% end %>
+
+<%= link_to "Back", trimester_path(@trimester) %>
+
+Added spec/view/trimesters/edit.html.erb_spec.rb
+require 'rails_helper'
+
+RSpec.describe "trimesters/edit.html.erb", type: :view do
+  before do
+    assign(:trimester, Trimester.new(id: 1, application_deadline: Date.today))
+  end
+
+  it "displays the application_deadline field" do
+    render
+    expect(rendered).to include("application_deadline")
+  end
+end
+Added trimester.controller.rb
+  def edit
+    @trimester = Trimester.find_by(id: params[:id])
+    if @trimester.nil?
+      flash[:alert] = "Trimester not found"
+      redirect_to trimesters_path
+    end
+  end
+
+def update
+  @trimester = Trimester.find_by(id: params[:id])
+
+  if @trimester.nil?
+    redirect_to trimesters_path, alert: "Trimester not found"
+    return
+  end
+
+  respond_to do |format|
+    if @trimester.update(trimester_params)
+      format.html { redirect_to @trimester, notice: "Trimester was successfully updated." }
+      format.json { render :show, status: :ok, location: @trimester }
+    else
+      format.html { render :edit, status: :unprocessable_entity }
+      format.json { render json: @trimester.errors, status: :unprocessable_entity }
+    end
+  end
+end
+
+
+Added in Index.html.erb
+<% if flash[:alert] %>
+<p style="color: red"><%= flash[:alert] %></p>
+<% end %>
+
+Created trimesters_spec.rb
+require 'rails_helper'
+
+RSpec.describe "Trimesters", type: :request do
+  describe "PUT /trimesters/:id" do
+    let!(:trimester) do
+      Trimester.create!(
+        term: "Spring",
+        year: "2025",
+        start_date: Date.today,
+        end_date: Date.today + 3.months,
+        application_deadline: Date.today + 1.month
+      )
+    end
+
+    context "when application deadline is valid" do
+      it "updates the application deadline and returns status 200" do
+        new_deadline = (Date.today + 2.months).to_s
+
+        put "/trimesters/#{trimester.id}", params: {
+          trimester: { application_deadline: new_deadline }
+        }
+
+        expect(response).to have_http_status(:found)
+        expect(trimester.reload.application_deadline.to_s).to eq(new_deadline)
+      end
+    end
+
+    context "when application deadline is missing" do
+      it "returns status 422 (unprocessable_entity)" do
+        put "/trimesters/#{trimester.id}", params: {
+          trimester: { application_deadline: nil }
+        }
+
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+    end
+
+    context "when application deadline has invalid format" do
+      it "returns status 422 (unprocessable_entity)" do
+        put "/trimesters/#{trimester.id}", params: {
+          trimester: { application_deadline: "invalid-date" }
+        }
+
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+    end
+
+    context "when trimester ID does not exist" do
+      it "returns status 302 and redirects to index" do
+        put "/trimesters/999999", params: {
+          trimester: { application_deadline: Date.today.to_s }
+        }
+
+        expect(response).to redirect_to(trimesters_path)
+        follow_redirect!
+        expect(response.body).to include("Trimester not found")
+      end
+    end
+  end
+end
