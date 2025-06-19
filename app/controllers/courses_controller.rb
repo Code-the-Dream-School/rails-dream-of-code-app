@@ -1,6 +1,6 @@
 class CoursesController < ApplicationController
   before_action :set_course, only: %i[ show edit update destroy ]
-
+  before_action :require_admin, only: [:create, :update, :destroy]
   # GET /courses or /courses.json
   def index
     @courses = Course.all
@@ -13,14 +13,33 @@ class CoursesController < ApplicationController
   # GET /courses/new
   def new
     @course = Course.new
+    @coding_classes = CodingClass.all
+    @trimesters = Trimester.all
   end
 
   # GET /courses/1/edit
   def edit
+    @course = Course.find(params[:id])
+    @coding_classes = CodingClass.all
+    @trimesters = Trimester.all
   end
 
   # POST /courses or /courses.json
   def create
+    @course = Course.new(course_params)
+
+    respond_to do |format|
+      if @course.save
+        # Redirect to the course page
+        format.html { redirect_to @course, notice: "Course was successfully created." }
+        format.json { render :show, status: :created, location: @course }
+      else
+        # Re-render the new course form. The view already contains
+        # logic to display the errors in @course.errors
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @course.errors, status: :unprocessable_entity }
+      end
+    end
   end
 
   # PATCH/PUT /courses/1 or /courses/1.json
@@ -44,6 +63,12 @@ class CoursesController < ApplicationController
       format.html { redirect_to courses_path, status: :see_other, notice: "Course was successfully destroyed." }
       format.json { head :no_content }
     end
+  end
+  
+  def require_admin
+    if current_user&.role != 'admin'
+      flash[:alert] = 'You do not have access to that page'
+      redirect_to root_path
   end
 
   private
