@@ -7,7 +7,10 @@ Rails.application.routes.draw do
   resources :courses
   resources :coding_classes
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
+  get "/trimesters", to: "trimesters#index"
+  get "/trimesters/:id", to: "trimesters#show"
+  get "/mentors", to: "mentors#index"
+  get "/mentors/:id", to: "mentors#show"
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
