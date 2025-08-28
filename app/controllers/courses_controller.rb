@@ -8,6 +8,8 @@ class CoursesController < ApplicationController
 
   # GET /courses/1 or /courses/1.json
   def show
+     @course.find(params[:id])
+    @students = @courses.students
   end
 
   # GET /courses/new
