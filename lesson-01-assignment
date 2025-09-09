@@ -1,0 +1,48 @@
+ # Task 1 - Commands used:
+# Note: q = exit
+# 5 was the id.
+ course = Course.find(5)
+ course.coding_class.title
+ course.trimester.term
+ course.trimester.year
+ 
+enrollments = Enrollment.where(course_id: 5)
+enrollments.each do |enrollment|
+student = Student.find(enrollment.student_id)
+puts "#{student.id}, #{student.email}"
+end
+
+# Matching student number 1:
+Student ID: 41  
+Student Email: brendon.mueller@feeney.example  
+Course Title: Intro to Programming  
+Trimester Term: Spring  
+Trimester Year: 2025  
+
+
+ enrollments.each do |enrollment|
+ student = Student.find(44)
+ puts "#{student.id}, #{student.email}"
+ end
+
+# Matching student number 2:
+Student ID: 44
+Student Email: santa.sporer@tillman-hane.example
+Course Title: Intro to Programming
+Trimester Term: Spring
+Trimester Year: 2025
+
+ # Task 2 
+#figure out the incomplete enrollment id : 5 in this case
+#Commands used:
+mentors = incomplete_enrollments.map do |enrollment|
+  course = Course.find(5)
+  coding_class = course.coding_class
+
+mentors.first(2).each do |mentor|
+  puts "#{mentor.id}, #{mentor.email}"
+end
+#output: 5, buddy_oberbrunner@willms.example
+ => nil 
+
+
