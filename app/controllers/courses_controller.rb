@@ -1,5 +1,6 @@
 class CoursesController < ApplicationController
   before_action :set_course, only: %i[ show edit update destroy ]
+  before_action :set_collections, only: [:new, :edit]
 
   # GET /courses or /courses.json
   def index
@@ -12,11 +13,17 @@ class CoursesController < ApplicationController
 
   # GET /courses/new
   def new
-    @course = Course.new
+    @course = Course.new    # Make an empty course to fill in
+    @coding_classes = CodingClass.all  # Get all coding classes so we can pick one
+    @trimester = Trimester.all         # Get all trimesters so we can pick one
   end
 
   # GET /courses/1/edit
   def edit
+      @course = Course.find(params[:id])
+      @coding_classes = CodingClass.all 
+      @trimester = Trimester.all
+
   end
 
   # POST /courses or /courses.json
@@ -48,12 +55,32 @@ class CoursesController < ApplicationController
 
   private
     # Use callbacks to share common setup or constraints between actions.
-    def set_course
-      @course = Course.find(params.expect(:id))
-    end
-
-    # Only allow a list of trusted parameters through.
-    def course_params
-      params.expect(course: [ :coding_class_id, :trimester_id, :max_enrollment ])
-    end
+   def set_course
+  @course = Course.find(params[:id])
 end
+
+# METHOD missing last time
+  def set_collections
+    @coding_classes = CodingClass.all
+    @trimesters = Trimester.all
+  end
+end
+
+def course_params
+  params.require(:course).permit(:coding_class_id, :trimester_id, :max_enrollment)
+end
+
+
+
+
+#note
+
+#@coding_classes and @trimesters are needed for your form’s dropdowns.
+
+#require(:course).permit(...) is the Rails convention for strong params.
+
+#params[:id] is the normal way to grab the id in set_course.
+
+#set_course: find the course with this number (ID) to look at or change it.
+
+#course_params: filters out only these info to go into the course: coding class, trimester, max enrollment etc. 
