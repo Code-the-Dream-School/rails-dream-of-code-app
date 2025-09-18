@@ -1,5 +1,7 @@
+# app/controllers/courses_controller.rb
 class CoursesController < ApplicationController
   before_action :set_course, only: %i[ show edit update destroy ]
+  before_action :set_form_data, only: %i[ new edit create update ]
 
   # GET /courses or /courses.json
   def index
@@ -21,6 +23,17 @@ class CoursesController < ApplicationController
 
   # POST /courses or /courses.json
   def create
+    @course = Course.new(course_params)
+
+    respond_to do |format|
+      if @course.save
+        format.html { redirect_to @course, notice: "Course was successfully created." }
+        format.json { render :show, status: :created, location: @course }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @course.errors, status: :unprocessable_entity }
+      end
+    end
   end
 
   # PATCH/PUT /courses/1 or /courses/1.json
@@ -47,9 +60,15 @@ class CoursesController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_course
-      @course = Course.find(params.expect(:id))
+  # Use callbacks to share common setup or constraints between actions.
+  def set_course
+    @course = Course.find(params.expect(:id))
+  end
+
+    # Set up data for form dropdowns
+    def set_form_data
+      @coding_classes = CodingClass.all.order(:title)
+      @trimesters = Trimester.all.order(:year, :term)
     end
 
     # Only allow a list of trusted parameters through.

@@ -1,1 +1,21 @@
-<h1>Student</h1>
+<h1><%= @trimester.display_name %></h1>
+
+<p>
+  <strong>Application Deadline:</strong>
+  <%= @trimester.application_deadline %>
+</p>
+
+<p>
+  <strong>Start Date:</strong>
+  <%= @trimester.start_date %>
+</p>
+
+<p>
+  <strong>End Date:</strong>
+  <%= @trimester.end_date %>
+</p>
+
+<div>
+  <%= link_to 'Edit Application Deadline', edit_trimester_path(@trimester) %> |
+  <%= link_to 'Back to Trimesters', trimesters_path %>
+</div>
