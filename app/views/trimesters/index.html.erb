@@ -1,0 +1,9 @@
+<h1>Trimesters</h1>
+<ul>
+  <% @trimesters.each do |trimester| %>
+   <li>
+     <%= link_to trimester.display_name, trimester_path(trimester) %>
+     | <%= link_to 'Edit Application Deadline', edit_trimester_path(trimester) %>
+   </li>
+  <% end %>
+</ul>

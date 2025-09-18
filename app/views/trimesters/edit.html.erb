@@ -1,0 +1,30 @@
+<h1>Edit Trimester Application Deadline</h1>
+
+<h2><%= @trimester.display_name %></h2>
+
+<%= form_with(model: @trimester, method: :put) do |form| %>
+  <% if @trimester.errors.any? %>
+    <div style="color: red">
+      <h3><%= pluralize(@trimester.errors.count, "error") %> prohibited this trimester from being saved:</h3>
+      <ul>
+        <% @trimester.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :application_deadline, style: "display: block" %>
+    <%= form.date_field :application_deadline, class: 'form-control' %>
+  </div>
+
+  <div>
+    <%= form.submit 'Update Application Deadline', class: 'btn btn-primary' %>
+  </div>
+<% end %>
+
+<div>
+  <%= link_to 'Show', @trimester %> |
+  <%= link_to 'Back', trimesters_path %>
+</div>
