@@ -1,1 +1,15 @@
 <h1>Dashboard</h1>
+
+<h2><%= "#{@current_trimester.term} - #{@current_trimester.year}" %></h2>
+<ul>
+ <% @current_trimester.courses.each do |course| %>
+   <li><a href=""><%= course.coding_class.title %></a></li>
+ <% end %>
+</ul>
+
+<h2><%= "#{@past_trimester.term} - #{@past_trimester.year}" %></h2>
+<ul>
+ <% @past_trimester.courses.each do |course| %>
+   <li><a href=""><%= course.coding_class.title %></a></li>
+ <% end %>
+</ul>
