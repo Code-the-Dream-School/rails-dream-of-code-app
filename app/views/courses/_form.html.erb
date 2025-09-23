@@ -13,7 +13,14 @@
 
   <div>
     <%= form.label :coding_class_id, style: "display: block" %>
-    <%= form.text_field :coding_class_id %>
+    <%= form.select :coding_class_id, options_from_collection_for_select(@courses, :id, :title), { prompt: 'Select Lesson' }, { class: 'form-control' } %>
+  <% </div> %> 
+  
+  <%= form.select :coding_class_id,
+      options_from_collection_for_select(@courses, :id, :title),
+      { prompt: 'Select Lesson' },
+      { class: 'form-control' } %>
+   
   </div>
 
   <div>
