@@ -1,0 +1,56 @@
+body {
+  font-family: "Helvetica", "Arial", sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #4a90e2;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 2em;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+ul.trimester-list {
+  list-style: none;
+  padding: 0;
+  max-width: 900px;
+  margin: 30px auto;
+  gap: 20px; /* espacio uniforme entre tarjetas */
+  justify-content: center; /* centra las tarjetas horizontalmente */
+}
+
+ul.trimester-list li.trimester-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+  padding: 15px 20px;
+  transition: transform 0.2s ease;
+}
+
+ul.trimester-list li.trimester-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* edit buton*/
+ul.trimester-list li.trimester-card .edit-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #83b6ef;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+ul.trimester-list li.trimester-card .edit-link:hover {
+  background-color: #357abd;
+  transform: translateY(-2px);
+}
