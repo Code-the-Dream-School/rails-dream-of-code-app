@@ -1,4 +1,5 @@
 class TrimestersController < ApplicationController
+    before_action :require_admin, only: %i[ create update delete ]
     def edit
         @trimester = Trimester.find(params[:id])
     end

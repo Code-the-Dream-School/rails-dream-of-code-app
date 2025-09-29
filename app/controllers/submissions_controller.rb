@@ -1,4 +1,6 @@
 class SubmissionsController < ApplicationController
+  before_action :require_mentor, only: %i[ edit update ]
+  before_action :require_student, only: %i[ create ]
   # GET /submissions/new
   def new
     @course = Course.find(params[:course_id])
