@@ -5,6 +5,14 @@ Rails.application.routes.draw do
   resources :mentor_enrollment_assignments
   resources :lessons
   resources :courses
+   namespace :api do
+    namespace :v1 do
+      get '/courses', to: 'courses#index'
+    end
+  end
+  resources :courses do
+    resources :submissions
+  end
   resources :coding_classes
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -18,4 +26,31 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
-end
+
+ 
+
+  
+  get "/trimesters", to: "trimesters#index"
+ 
+ get "/trimesters/:id", to: "trimesters#show"
+  get "/dashboard", to: "admin_dashboard#index"
+
+  get "/submission/:id", to: "submission#show"
+  get "dashboard/", to: "subm_dahsboard#index"
+ 
+  get 'login', to: 'sessions#new'
+  post 'login', to: 'sessions#create'
+  delete 'logout', to: 'sessions#destroy'
+
+  resources :posts 
+
+  namespace :api do
+    resources :posts, only: [:index, :show, :create, :update, :destroy]
+
+  end
+end 
+
+# get 'login', to: 'sessions#new'
+# post 'login', to: 'sessions#create'
+# delete 'logout', to: 'sessions#destroy'
+# end 
