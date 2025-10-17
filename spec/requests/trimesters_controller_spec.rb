@@ -1,17 +1,19 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
-RSpec.describe "Trimesters", type: :request do
+RSpec.describe 'Trimesters', type: :request do
   let!(:trimester) do
     Trimester.create!(
-      term: "Spring",
-      year: "2025",
+      term: 'Spring',
+      year: '2025',
       start_date: '2025-03-01',
       end_date: '2025-05-31',
       application_deadline: '2025-02-15'
     )
   end
 
-  describe "GET /trimesters" do
+  describe 'GET /trimesters' do
     context 'trimesters exist' do
       before do
         (1..2).each do |i|
@@ -20,7 +22,7 @@ RSpec.describe "Trimesters", type: :request do
             year: '2025',
             start_date: '2025-01-01',
             end_date: '2025-01-01',
-            application_deadline: '2025-01-01',
+            application_deadline: '2025-01-01'
           )
         end
       end
@@ -43,7 +45,7 @@ RSpec.describe "Trimesters", type: :request do
     end
   end
 
-  describe "GET /trimesters/:id/edit" do
+  describe 'GET /trimesters/:id/edit' do
     context 'when trimester exists' do
       it 'returns a page with application deadline label' do
         get "/trimesters/#{trimester.id}/edit"
@@ -60,7 +62,7 @@ RSpec.describe "Trimesters", type: :request do
     end
   end
 
-  describe "PUT /trimesters/:id" do
+  describe 'PUT /trimesters/:id' do
     context 'when trimester exists and valid date is provided' do
       it 'updates the application deadline' do
         new_date = '2025-03-15'

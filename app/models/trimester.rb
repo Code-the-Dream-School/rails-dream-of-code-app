@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # app/models/trimester.rb
 class Trimester < ApplicationRecord
   has_many :courses

@@ -1,15 +1,15 @@
+# frozen_string_literal: true
+
 class TrimestersController < ApplicationController
-  before_action :set_trimester, only: [:show, :edit, :update]
+  before_action :set_trimester, only: %i[show edit update]
 
   def index
     @trimesters = Trimester.all
   end
 
-  def show
-  end
+  def show; end
 
-  def edit
-  end
+  def edit; end
 
   def update
     respond_to do |format|
@@ -24,7 +24,7 @@ class TrimestersController < ApplicationController
         format.json { render json: @trimester.errors, status: :bad_request }
       end
     end
-  rescue ArgumentError => e
+  rescue ArgumentError
     # Handle invalid date format
     respond_to do |format|
       format.html { head :bad_request }

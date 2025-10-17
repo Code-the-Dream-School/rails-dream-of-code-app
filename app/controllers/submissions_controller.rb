@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class SubmissionsController < ApplicationController
   # GET /courses/:course_id/submissions/new
   def new
@@ -26,16 +28,16 @@ class SubmissionsController < ApplicationController
   end
 
   # GET /submissions/1/edit
-  def edit
-  end
+  def edit; end
 
   # PATCH/PUT /submissions/1 or /submissions/1.json
-  def update
-  end
+  def update; end
 
   private
-    # Only allow a list of trusted parameters through.
-    def submission_params
-      params.require(:submission).permit(:lesson_id, :enrollment_id, :mentor_id, :review_result, :reviewed_at, :pull_request_url)
-    end
+
+  # Only allow a list of trusted parameters through.
+  def submission_params
+    params.require(:submission).permit(:lesson_id, :enrollment_id, :mentor_id, :review_result, :reviewed_at,
+                                       :pull_request_url)
+  end
 end

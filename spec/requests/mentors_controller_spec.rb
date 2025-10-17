@@ -1,13 +1,15 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
-RSpec.describe "Mentors", type: :request do
-  describe "GET /mentors" do
+RSpec.describe 'Mentors', type: :request do
+  describe 'GET /mentors' do
     context 'mentors exist' do
       before do
         (1..3).each do |i|
           Mentor.create!(
             first_name: "Mentor#{i}",
-            last_name: "Smith",
+            last_name: 'Smith',
             email: "mentor#{i}@dreamofcode.com",
             max_concurrent_students: 5
           )
@@ -45,13 +47,13 @@ RSpec.describe "Mentors", type: :request do
     end
   end
 
-  describe "GET /mentors/:id" do
+  describe 'GET /mentors/:id' do
     context 'mentor exists' do
       let!(:mentor) do
         Mentor.create!(
-          first_name: "Jane",
-          last_name: "Smith",
-          email: "jane.smith@dreamofcode.com",
+          first_name: 'Jane',
+          last_name: 'Smith',
+          email: 'jane.smith@dreamofcode.com',
           max_concurrent_students: 3
         )
       end
