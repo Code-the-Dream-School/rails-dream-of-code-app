@@ -1,0 +1,41 @@
+Task 1 - Collect emails for students in current intro course
+45, alecia_cruikshank@mclaughlin.test
+46, aretha@nitzche.test
+
+# First find trimester id, coding_class_id, and thus course_id.
+# Then use course_id to find list of student ids in that course. 
+# Then go through resulting list and pull out emails for ids 45 and 46.
+
+Trimester.find_by({ year: 2025, term: 'Spring' }) #gets trimester_id, 5
+CodingClass.find_by(title: 'Intro to Programming') # gets coding_class_id, 1
+Course.find_by(coding_class_id: , trimester_id: ) #gets course_id, 5
+
+all_spring_2025_students = Enrollment.where(course_id: 5)
+all_spring_2025_students.each do |eastudent|
+	if eastudent.student_id == 45 || eastudent.student_id == 46
+		puts eastudent.student_id, eastudent.student.email
+	end
+end
+
+-----------------------------------------
+Task 2 - Find mentor emails who have not finished grading students
+1, dallas@collins.example
+3, shayne_cronin@schoen.example
+
+# Find enrollment ids for all students that have not "completed" their course
+# Map all enrollment ids to corresponding mentors
+# Print all such mentor emails
+
+incomplete_enrolls = Enrollment.where(final_grade: nil)
+incomplete_enrolls_ids = []
+incomplete_enrolls.each do |sdt|
+	incomplete_enrolls_ids << sdt.id
+end
+
+incomplete_mentors = MentorEnrollmentAssignments.where(enrollment_id: incomplete_enrolls_ids)
+
+incomplete_mentors.each do |mtr|
+	puts "#{mtr.id}, #{mtr.mentor.email}"
+end
+
+------------------------------------------
